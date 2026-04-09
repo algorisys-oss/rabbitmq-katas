@@ -1,6 +1,6 @@
 # 20 — management and observability
 
-[Previous: 19 — clustering and federation](19-clustering-and-federation.md)
+[Previous: 19 — clustering and federation](19-clustering-and-federation.md) | [Next: 21 — real-world patterns](21-real-world-patterns.md)
 
 ## objective
 

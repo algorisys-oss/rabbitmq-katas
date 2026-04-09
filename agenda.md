@@ -1,6 +1,6 @@
 # agenda
 
-20 exercises that build from first principles to production-grade RabbitMQ usage.
+21 exercises that build from first principles to production-grade RabbitMQ usage.
 
 ## path
 
@@ -48,6 +48,12 @@
 | 18 | streams | RabbitMQ 3.9+ streams, offset tracking, replay, large fan-out |
 | 19 | clustering and federation | multi-node clusters, shovel plugin, federated exchanges and queues |
 | 20 | management and observability | HTTP API, Prometheus metrics, alarms, flow control, tracing with firehose |
+
+### real-world patterns (21)
+
+| # | title | focus |
+|---|-------|-------|
+| 21 | real-world patterns | order pipeline, notification retry, image processing, audit log collector, delayed task scheduler |
 
 ## teaching format (per exercise)
 

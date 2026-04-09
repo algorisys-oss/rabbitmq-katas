@@ -24,6 +24,7 @@
 | 18 | streams | done | | | |
 | 19 | clustering and federation | done | | | |
 | 20 | management and observability | done | | | |
+| 21 | real-world patterns | done | | | |
 
 ## backlog
 
