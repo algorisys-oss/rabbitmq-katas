@@ -4,26 +4,26 @@
 
 | # | title | markdown | backend | playground | tests |
 |---|-------|----------|---------|------------|-------|
-| 01 | fundamentals | | | | |
-| 02 | queues | | | | |
-| 03 | exchanges and bindings | | | | |
-| 04 | work queues | | | | |
-| 05 | publish/subscribe | | | | |
-| 06 | routing | | | | |
-| 07 | topics | | | | |
-| 08 | request/reply (RPC) | | | | |
-| 09 | message properties | | | | |
-| 10 | acknowledgments and confirms | | | | |
-| 11 | dead letter exchanges | | | | |
-| 12 | TTL and expiration | | | | |
-| 13 | alternate exchanges | | | | |
-| 14 | priority queues | | | | |
-| 15 | persistence and durability | | | | |
-| 16 | reliability under failure | | | | |
-| 17 | quorum queues | | | | |
-| 18 | streams | | | | |
-| 19 | clustering and federation | | | | |
-| 20 | management and observability | | | | |
+| 01 | fundamentals | done | | | |
+| 02 | queues | done | | | |
+| 03 | exchanges and bindings | done | | | |
+| 04 | work queues | done | | | |
+| 05 | publish/subscribe | done | | | |
+| 06 | routing | done | | | |
+| 07 | topics | done | | | |
+| 08 | request/reply (RPC) | done | | | |
+| 09 | message properties | done | | | |
+| 10 | acknowledgments and confirms | done | | | |
+| 11 | dead letter exchanges | done | | | |
+| 12 | TTL and expiration | done | | | |
+| 13 | alternate exchanges | done | | | |
+| 14 | priority queues | done | | | |
+| 15 | persistence and durability | done | | | |
+| 16 | reliability under failure | done | | | |
+| 17 | quorum queues | done | | | |
+| 18 | streams | done | | | |
+| 19 | clustering and federation | done | | | |
+| 20 | management and observability | done | | | |
 
 ## backlog
 
