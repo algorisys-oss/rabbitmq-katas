@@ -1,0 +1,14 @@
+/.DS_Store
+/.elixir_ls
+/tmp/
+/docker-data/
+/elixir/*/deps/
+/elixir/*/_build/
+/elixir/*/.elixir_ls/
+/frontend/node_modules/
+/frontend/dist/
+/nodejs/*/node_modules/
+/nodejs/*/dist/
+/python/*/.venv/
+/python/*/__pycache__/
+/python/*/src/__pycache__/

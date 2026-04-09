@@ -1,0 +1,60 @@
+# 3-node RabbitMQ cluster for kata 19 (clustering and federation)
+#
+# Usage:
+#   docker compose -f docker-compose.cluster.yml up -d
+#
+# After startup, join nodes into a cluster:
+#   docker exec rabbitmq-cluster-node-2 rabbitmqctl stop_app
+#   docker exec rabbitmq-cluster-node-2 rabbitmqctl join_cluster rabbit@rabbitmq-cluster-node-1
+#   docker exec rabbitmq-cluster-node-2 rabbitmqctl start_app
+#
+#   docker exec rabbitmq-cluster-node-3 rabbitmqctl stop_app
+#   docker exec rabbitmq-cluster-node-3 rabbitmqctl join_cluster rabbit@rabbitmq-cluster-node-1
+#   docker exec rabbitmq-cluster-node-3 rabbitmqctl start_app
+#
+# Verify:
+#   docker exec rabbitmq-cluster-node-1 rabbitmqctl cluster_status
+#
+# This compose file is standalone — it does not extend docker-compose.yml.
+# Ports are offset to avoid conflicts with the default RabbitMQ on 5672/15672.
+
+x-rabbitmq-node: &rabbitmq-node
+  image: rabbitmq:4.1-management-alpine
+  environment:
+    RABBITMQ_ERLANG_COOKIE: "rabbitmq-katas-cluster-cookie"
+
+services:
+  node-1:
+    <<: *rabbitmq-node
+    container_name: rabbitmq-cluster-node-1
+    hostname: rabbitmq-cluster-node-1
+    ports:
+      - "5673:5672"
+      - "15673:15672"
+    volumes:
+      - cluster_node_1:/var/lib/rabbitmq
+
+  node-2:
+    <<: *rabbitmq-node
+    container_name: rabbitmq-cluster-node-2
+    hostname: rabbitmq-cluster-node-2
+    ports:
+      - "5674:5672"
+      - "15674:15672"
+    volumes:
+      - cluster_node_2:/var/lib/rabbitmq
+
+  node-3:
+    <<: *rabbitmq-node
+    container_name: rabbitmq-cluster-node-3
+    hostname: rabbitmq-cluster-node-3
+    ports:
+      - "5675:5672"
+      - "15675:15672"
+    volumes:
+      - cluster_node_3:/var/lib/rabbitmq
+
+volumes:
+  cluster_node_1:
+  cluster_node_2:
+  cluster_node_3:
