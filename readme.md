@@ -62,6 +62,32 @@ rabbitmq-katas/
 - no inline styles — use Tailwind utilities
 - lowercase file and folder names
 
+## curriculum
+
+| # | topic | exercise |
+|---|-------|----------|
+| 01 | fundamentals | [01-fundamentals.md](exercises/01-fundamentals.md) |
+| 02 | queues | [02-queues.md](exercises/02-queues.md) |
+| 03 | exchanges and bindings | [03-exchanges-and-bindings.md](exercises/03-exchanges-and-bindings.md) |
+| 04 | work queues | [04-work-queues.md](exercises/04-work-queues.md) |
+| 05 | publish/subscribe | [05-publish-subscribe.md](exercises/05-publish-subscribe.md) |
+| 06 | routing | [06-routing.md](exercises/06-routing.md) |
+| 07 | topics | [07-topics.md](exercises/07-topics.md) |
+| 08 | request/reply (RPC) | [08-request-reply.md](exercises/08-request-reply.md) |
+| 09 | message properties | [09-message-properties.md](exercises/09-message-properties.md) |
+| 10 | acknowledgments and confirms | [10-acknowledgments-and-confirms.md](exercises/10-acknowledgments-and-confirms.md) |
+| 11 | dead letter exchanges | [11-dead-letter-exchanges.md](exercises/11-dead-letter-exchanges.md) |
+| 12 | TTL and expiration | [12-ttl-and-expiration.md](exercises/12-ttl-and-expiration.md) |
+| 13 | alternate exchanges | [13-alternate-exchanges.md](exercises/13-alternate-exchanges.md) |
+| 14 | priority queues | [14-priority-queues.md](exercises/14-priority-queues.md) |
+| 15 | persistence and durability | [15-persistence-and-durability.md](exercises/15-persistence-and-durability.md) |
+| 16 | reliability under failure | [16-reliability-under-failure.md](exercises/16-reliability-under-failure.md) |
+| 17 | quorum queues | [17-quorum-queues.md](exercises/17-quorum-queues.md) |
+| 18 | streams | [18-streams.md](exercises/18-streams.md) |
+| 19 | clustering and federation | [19-clustering-and-federation.md](exercises/19-clustering-and-federation.md) |
+| 20 | management and observability | [20-management-and-observability.md](exercises/20-management-and-observability.md) |
+| 21 | real world patterns | [21-real-world-patterns.md](exercises/21-real-world-patterns.md) |
+
 ## getting started
 
 ### 1. infrastructure
