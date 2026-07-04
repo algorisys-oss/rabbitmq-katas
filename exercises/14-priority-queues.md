@@ -444,6 +444,40 @@ print(f'messages: {q[\"messages\"]}')
 | priority queue declared without x-max-priority, then redeclared with it | `PRECONDITION_FAILED` — arguments are immutable | delete and recreate the queue |
 | priority + TTL interaction | high-priority messages may expire if stuck behind a large backlog | combine with DLX to capture expired high-priority messages |
 
+## alternative: separate queues per priority tier
+
+A priority queue **reorders** messages; it does not **isolate** them. If high-priority messages keep arriving fast enough, low-priority messages can starve indefinitely — and conversely, if you need a *guarantee* that urgent work is never blocked behind bulk work, best-effort reordering may not be strong enough.
+
+The alternative is one queue per tier with dedicated consumers:
+
+```
+                        ┌──────────────┐
+        priority: high  │  tasks.high   │ ←── 3 dedicated consumers
+Producer ─── routing ──▶├──────────────┤
+        priority: low   │  tasks.low    │ ←── 1 dedicated consumer
+                        └──────────────┘
+```
+
+Route by publishing to a direct exchange with the tier as the routing key (`tasks.high`, `tasks.low`) — no `x-max-priority` needed on either queue.
+
+### when to choose which
+
+| concern | priority queue | separate queues per tier |
+|---------|----------------|--------------------------|
+| ordering guarantee | best-effort, only under backlog | none across tiers — each tier is independent |
+| starvation | low priority can starve under sustained high-priority load | never — each tier has its own consumers |
+| throughput isolation | shared consumers; a slow high-priority task delays everything | tiers scale independently (e.g., 3 consumers on high, 1 on low) |
+| resource overhead | one sub-queue per priority level | one full queue per tier (usually fewer tiers than levels) |
+| operational visibility | one queue; per-level depth not visible in UI | per-tier depth, rates, and alarms visible per queue |
+| producer complexity | set `priority` property | choose routing key |
+| number of tiers | works up to ~5 levels | practical for 2-3 tiers |
+
+**Rule of thumb:** use a priority queue when priority is a *nice-to-have optimization* over a shared worker pool (expedite VIP jobs when there's a backlog). Use separate queues when priority is a *correctness or SLA requirement* (urgent work must never wait behind bulk work), or when tiers need independent scaling and monitoring.
+
+> **Tip:** the two compose. A common production shape is two queues — `tasks.urgent` and `tasks.bulk` — where `tasks.urgent` is additionally declared with `x-max-priority: 5` for fine-grained ordering within the urgent tier.
+
+> **Note:** to mitigate starvation without splitting queues, some teams run **weighted consumers**: consumers subscribe to both tiers but with more consumers (or higher prefetch) on the high tier. This trades isolation for simpler topology. See exercise [21 — real-world patterns](21-real-world-patterns.md) for this pattern applied to a notification system.
+
 ## stretch goal
 
 Build a **task scheduler** with 3 priority levels:
