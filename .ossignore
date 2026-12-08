@@ -1,9 +1,0 @@
-# .ossignore — paths to strip when publishing to the Algorisys OSS mirror.
-# Each line is a path relative to the repo root. Blank lines and #comments are ignored.
-
-# Internal project tracking (LLM-generated, not useful publicly)
-todo.md
-
-# Publish tooling (OSS mirror doesn't need to publish itself)
-scripts/publish-oss.sh
-.ossignore
